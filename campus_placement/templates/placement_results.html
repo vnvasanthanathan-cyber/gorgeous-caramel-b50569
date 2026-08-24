@@ -1,0 +1,110 @@
+{% extends "base_admin.html" %}
+{% set active = 'results' %}
+{% block title %}Placement Results{% endblock %}
+{% block page %}
+<h1 class="page-title">Placement Results</h1>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>All Results</h2>
+        <button class="btn btn-primary" data-modal-target="addResultModal">+ Add Result</button>
+    </div>
+    <table class="data-table">
+        <thead>
+            <tr><th>Student</th><th>Company</th><th>Job</th><th>Package</th><th>Selection Status</th><th>Joining Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.student_name }}</td>
+                <td>{{ r.company_name }}</td>
+                <td>{{ r.job_title or '-' }}</td>
+                <td>{{ r.package or '-' }}</td>
+                <td><span class="badge badge-{{ r.selection_status|lower|replace(' ', '-') }}">{{ r.selection_status }}</span></td>
+                <td>{{ r.joining_date or '-' }}</td>
+                <td class="action-cell">
+                    <button class="btn btn-sm btn-outline" data-modal-target="editResult{{ r.id }}">Edit</button>
+                    <form method="POST" class="inline-form" data-confirm="Delete this placement result?">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="result_id" value="{{ r.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="empty-state">No placement results yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% for r in results %}
+<div class="modal" id="editResult{{ r.id }}">
+    <div class="modal-content">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h3>Update Result &mdash; {{ r.student_name }}</h3>
+        <form method="POST" class="app-form">
+            <input type="hidden" name="action" value="update">
+            <input type="hidden" name="result_id" value="{{ r.id }}">
+            <div class="form-group"><label>Package</label><input type="text" name="package" value="{{ r.package or '' }}"></div>
+            <div class="form-group">
+                <label>Selection Status</label>
+                <select name="selection_status">
+                    {% for s in ["Selected", "Not Selected", "Waiting List"] %}
+                    <option value="{{ s }}" {{ 'selected' if r.selection_status==s }}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group"><label>Joining Date</label><input type="date" name="joining_date" value="{{ r.joining_date or '' }}"></div>
+            <button type="submit" class="btn btn-primary btn-block">Save</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+
+<div class="modal" id="addResultModal">
+    <div class="modal-content">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h3>Add Placement Result</h3>
+        <form method="POST" class="app-form">
+            <input type="hidden" name="action" value="add">
+            <div class="form-group">
+                <label>Student</label>
+                <select name="student_id" required>
+                    {% for s in students %}
+                    <option value="{{ s.id }}">{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Company</label>
+                <select name="company_id" required>
+                    {% for c in companies %}
+                    <option value="{{ c.id }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Job</label>
+                <select name="job_id">
+                    <option value="">-- None --</option>
+                    {% for j in jobs %}
+                    <option value="{{ j.id }}">{{ j.title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group"><label>Package</label><input type="text" name="package" placeholder="6 LPA"></div>
+            <div class="form-group">
+                <label>Selection Status</label>
+                <select name="selection_status">
+                    <option value="Selected">Selected</option>
+                    <option value="Not Selected">Not Selected</option>
+                    <option value="Waiting List" selected>Waiting List</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Joining Date</label><input type="date" name="joining_date"></div>
+            <button type="submit" class="btn btn-primary btn-block">Add Result</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

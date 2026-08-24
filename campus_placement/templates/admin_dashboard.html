@@ -1,0 +1,52 @@
+{% extends "base_admin.html" %}
+{% set active = 'dashboard' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block page %}
+<h1 class="page-title">Admin Dashboard</h1>
+
+<div class="card-grid">
+    <div class="stat-card stat-blue"><span class="stat-value">{{ total_students }}</span><span class="stat-label">Total Students</span></div>
+    <div class="stat-card stat-blue"><span class="stat-value">{{ total_companies }}</span><span class="stat-label">Total Companies</span></div>
+    <div class="stat-card stat-blue"><span class="stat-value">{{ total_jobs }}</span><span class="stat-label">Total Jobs</span></div>
+    <div class="stat-card stat-purple"><span class="stat-value">{{ app_counts.total or 0 }}</span><span class="stat-label">Total Applications</span></div>
+    <div class="stat-card stat-orange"><span class="stat-value">{{ app_counts.pending or 0 }}</span><span class="stat-label">Pending Applications</span></div>
+    <div class="stat-card stat-green"><span class="stat-value">{{ app_counts.accepted or 0 }}</span><span class="stat-label">Accepted Applications</span></div>
+    <div class="stat-card stat-red"><span class="stat-value">{{ app_counts.rejected or 0 }}</span><span class="stat-label">Rejected Applications</span></div>
+    <div class="stat-card stat-green"><span class="stat-value">{{ placed_students }}</span><span class="stat-label">Placed Students</span></div>
+</div>
+
+<div class="chart-grid">
+    <div class="panel chart-panel">
+        <h2>Application Status</h2>
+        <canvas id="applicationStatusChart" height="220"></canvas>
+    </div>
+    <div class="panel chart-panel">
+        <h2>Company-wise Applications</h2>
+        <canvas id="companyWiseChart" height="220"></canvas>
+    </div>
+    <div class="panel chart-panel">
+        <h2>Placement Statistics</h2>
+        <canvas id="placementStatsChart" height="220"></canvas>
+    </div>
+</div>
+
+<script>
+    window.dashboardData = {
+        applicationStatus: {
+            labels: ["Pending", "Accepted", "Rejected"],
+            values: [{{ app_counts.pending or 0 }}, {{ app_counts.accepted or 0 }}, {{ app_counts.rejected or 0 }}]
+        },
+        companyWise: {
+            labels: [{% for c in company_wise %}"{{ c.name }}"{{ ',' if not loop.last }}{% endfor %}],
+            values: [{% for c in company_wise %}{{ c.total or 0 }}{{ ',' if not loop.last }}{% endfor %}]
+        },
+        placementStats: {
+            labels: [{% for p in placement_stats %}"{{ p.selection_status }}"{{ ',' if not loop.last }}{% endfor %}],
+            values: [{% for p in placement_stats %}{{ p.total }}{{ ',' if not loop.last }}{% endfor %}]
+        }
+    };
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base_student.html" %}
+{% set active = 'result' %}
+{% block title %}My Placement Result{% endblock %}
+{% block page %}
+<h1 class="page-title">My Placement Result</h1>
+
+<div class="panel">
+    {% if results %}
+    <table class="data-table">
+        <thead>
+            <tr><th>Company</th><th>Job</th><th>Package</th><th>Selection Status</th><th>Joining Date</th></tr>
+        </thead>
+        <tbody>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.company_name }}</td>
+                <td>{{ r.job_title or '-' }}</td>
+                <td>{{ r.package or '-' }}</td>
+                <td><span class="badge badge-{{ r.selection_status|lower|replace(' ', '-') }}">{{ r.selection_status }}</span></td>
+                <td>{{ r.joining_date or '-' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No placement result has been published for you yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

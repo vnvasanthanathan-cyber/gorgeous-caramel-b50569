@@ -1,0 +1,41 @@
+{% extends "base_student.html" %}
+{% set active = 'applications' %}
+{% block title %}My Applications{% endblock %}
+{% block page %}
+<h1 class="page-title">My Applications</h1>
+
+<form method="GET" class="search-bar">
+    <input type="text" name="q" placeholder="Search by company..." value="{{ search }}">
+    <select name="status">
+        <option value="">All Status</option>
+        {% for s in ["Pending", "Accepted", "Rejected"] %}
+        <option value="{{ s }}" {{ 'selected' if selected_status==s }}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('my_applications') }}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="panel">
+    {% if applications %}
+    <table class="data-table">
+        <thead>
+            <tr><th>Company</th><th>Job Role</th><th>Applied Date</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            {% for a in applications %}
+            <tr>
+                <td>{{ a.company_name }}</td>
+                <td>{{ a.job_title }}</td>
+                <td>{{ a.applied_date }}</td>
+                <td><span class="badge badge-{{ a.status|lower }}">{{ a.status }}</span></td>
+                <td><a href="{{ url_for('job_details', job_id=a.job_id) }}" class="btn btn-sm btn-outline">View</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">No applications found. <a href="{{ url_for('jobs') }}">Browse jobs</a></p>
+    {% endif %}
+</div>
+{% endblock %}

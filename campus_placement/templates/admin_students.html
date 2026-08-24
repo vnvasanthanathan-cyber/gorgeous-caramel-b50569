@@ -1,0 +1,74 @@
+{% extends "base_admin.html" %}
+{% set active = 'students' %}
+{% block title %}Students{% endblock %}
+{% block page %}
+<h1 class="page-title">Registered Students</h1>
+
+<form method="GET" class="search-bar">
+    <input type="text" name="q" placeholder="Search by name or email..." value="{{ search }}">
+    <select name="department">
+        <option value="">All Departments</option>
+        {% for d in departments %}
+        <option value="{{ d.department }}" {{ 'selected' if selected_department==d.department }}>{{ d.department }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('admin_students') }}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="panel">
+    <table class="data-table">
+        <thead>
+            <tr><th>Name</th><th>Email</th><th>Department</th><th>Course</th><th>Year</th><th>CGPA</th><th>Skills</th><th>Resume</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.course }}</td>
+                <td>{{ s.year }}</td>
+                <td>{{ s.cgpa }}</td>
+                <td>{{ s.skills }}</td>
+                <td>
+                    {% if s.resume %}
+                    <a href="{{ url_for('uploaded_file', filename=s.resume) }}" target="_blank">View</a>
+                    {% else %}-{% endif %}
+                </td>
+                <td class="action-cell">
+                    <button class="btn btn-sm btn-outline" data-modal-target="viewStudent{{ s.id }}">View Profile</button>
+                    <form method="POST" class="inline-form" data-confirm="Delete this student permanently?">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="student_id" value="{{ s.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="9" class="empty-state">No students found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% for s in students %}
+<div class="modal" id="viewStudent{{ s.id }}">
+    <div class="modal-content">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h3>{{ s.name }}</h3>
+        <div class="detail-grid">
+            <div><strong>Email</strong><span>{{ s.email }}</span></div>
+            <div><strong>Phone</strong><span>{{ s.phone }}</span></div>
+            <div><strong>Department</strong><span>{{ s.department }}</span></div>
+            <div><strong>Course</strong><span>{{ s.course }}</span></div>
+            <div><strong>Year</strong><span>{{ s.year }}</span></div>
+            <div><strong>CGPA</strong><span>{{ s.cgpa }}</span></div>
+            <div><strong>LinkedIn</strong><span>{{ s.linkedin or '-' }}</span></div>
+            <div><strong>GitHub</strong><span>{{ s.github or '-' }}</span></div>
+            <div class="full-width"><strong>Address</strong><span>{{ s.address or '-' }}</span></div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

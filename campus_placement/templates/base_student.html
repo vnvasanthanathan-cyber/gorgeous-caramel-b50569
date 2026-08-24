@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('student_dashboard') }}" class="{{ 'active' if active=='dashboard' }}">Dashboard</a>
+            <a href="{{ url_for('profile') }}" class="{{ 'active' if active=='profile' }}">My Profile</a>
+            <a href="{{ url_for('companies') }}" class="{{ 'active' if active=='companies' }}">Companies</a>
+            <a href="{{ url_for('jobs') }}" class="{{ 'active' if active=='jobs' }}">Job Vacancies</a>
+            <a href="{{ url_for('my_applications') }}" class="{{ 'active' if active=='applications' }}">My Applications</a>
+            <a href="{{ url_for('notifications') }}" class="{{ 'active' if active=='notifications' }}">Notifications</a>
+            <a href="{{ url_for('profile') }}#resume" class="{{ 'active' if active=='resume' }}">My Resume</a>
+            <a href="{{ url_for('my_placement_result') }}" class="{{ 'active' if active=='result' }}">Placement Result</a>
+            <a href="{{ url_for('student_logout') }}" class="logout-link">Logout</a>
+        </nav>
+    </aside>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">&#9776;</button>
+    <main class="main-content">
+        {% block page %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

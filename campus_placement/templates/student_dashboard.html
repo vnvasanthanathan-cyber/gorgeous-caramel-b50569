@@ -1,0 +1,60 @@
+{% extends "base_student.html" %}
+{% set active = 'dashboard' %}
+{% block title %}Student Dashboard{% endblock %}
+{% block page %}
+<h1 class="page-title">Welcome, {{ student.name }}</h1>
+<p class="page-subtitle">Here is a snapshot of your placement activity.</p>
+
+<div class="card-grid">
+    <div class="stat-card stat-blue">
+        <span class="stat-value">{{ total_companies }}</span>
+        <span class="stat-label">Total Companies</span>
+    </div>
+    <div class="stat-card stat-blue">
+        <span class="stat-value">{{ available_jobs }}</span>
+        <span class="stat-label">Available Jobs</span>
+    </div>
+    <div class="stat-card stat-purple">
+        <span class="stat-value">{{ app_counts.total or 0 }}</span>
+        <span class="stat-label">My Applications</span>
+    </div>
+    <div class="stat-card stat-orange">
+        <span class="stat-value">{{ app_counts.pending or 0 }}</span>
+        <span class="stat-label">Pending Applications</span>
+    </div>
+    <div class="stat-card stat-green">
+        <span class="stat-value">{{ app_counts.accepted or 0 }}</span>
+        <span class="stat-label">Accepted Applications</span>
+    </div>
+    <div class="stat-card stat-red">
+        <span class="stat-value">{{ app_counts.rejected or 0 }}</span>
+        <span class="stat-label">Rejected Applications</span>
+    </div>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <h2>Recent Applications</h2>
+        <a href="{{ url_for('notifications') }}" class="notification-pill">{{ unread_count }} unread notifications</a>
+    </div>
+    {% if recent_applications %}
+    <table class="data-table">
+        <thead>
+            <tr><th>Company</th><th>Job Role</th><th>Applied Date</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for a in recent_applications %}
+            <tr>
+                <td>{{ a.company_name }}</td>
+                <td>{{ a.job_title }}</td>
+                <td>{{ a.applied_date }}</td>
+                <td><span class="badge badge-{{ a.status|lower }}">{{ a.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="empty-state">You haven't applied to any jobs yet. <a href="{{ url_for('jobs') }}">Browse jobs</a></p>
+    {% endif %}
+</div>
+{% endblock %}

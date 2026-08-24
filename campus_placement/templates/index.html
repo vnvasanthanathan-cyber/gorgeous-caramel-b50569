@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Campus Placement Management System - Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-inner">
+        <div class="college-logo-placeholder">CP</div>
+        <h1>Campus Placement Management System</h1>
+        <p class="hero-subtitle">
+            A single portal connecting students with recruiting companies &mdash; register your profile,
+            browse verified job vacancies, track applications, and follow your placement journey from
+            start to offer letter.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('student_login') }}" class="btn btn-primary">Student Login</a>
+            <a href="{{ url_for('student_register') }}" class="btn btn-secondary">Student Registration</a>
+            <a href="{{ url_for('admin_login') }}" class="btn btn-outline">Admin Login</a>
+        </div>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <div class="feature-card">
+        <h3>Verified Companies</h3>
+        <p>Browse companies like TCS, Infosys, Wipro, Accenture, Cognizant and Zoho with live job listings.</p>
+    </div>
+    <div class="feature-card">
+        <h3>One-Click Applications</h3>
+        <p>Apply to job vacancies using your saved profile and resume &mdash; no repeated data entry.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Real-Time Status</h3>
+        <p>Track Pending, Accepted and Rejected applications with instant notifications.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Placement Records</h3>
+        <p>Admins publish final placement results, visible directly on the student dashboard.</p>
+    </div>
+</section>
+{% endblock %}

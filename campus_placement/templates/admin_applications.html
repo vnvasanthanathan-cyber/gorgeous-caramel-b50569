@@ -1,0 +1,102 @@
+{% extends "base_admin.html" %}
+{% set active = 'applications' %}
+{% block title %}Applications{% endblock %}
+{% block page %}
+<h1 class="page-title">Application Management</h1>
+
+<h2 class="section-title">Job-wise Application Statistics</h2>
+<div class="card-grid">
+    {% for j in job_stats %}
+    <div class="stat-card stat-blue job-stat-card">
+        <h4>{{ j.title }} &mdash; {{ j.company_name }}</h4>
+        <ul>
+            <li>Total Vacancies: <strong>{{ j.vacancies }}</strong></li>
+            <li>Total Applications: <strong>{{ j.total_applications }}</strong></li>
+            <li>Pending: <strong>{{ j.pending or 0 }}</strong></li>
+            <li>Accepted: <strong>{{ j.accepted or 0 }}</strong></li>
+            <li>Rejected: <strong>{{ j.rejected or 0 }}</strong></li>
+        </ul>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="section-title">All Applications</h2>
+<form method="GET" class="search-bar">
+    <input type="text" name="q" placeholder="Search student, company or job..." value="{{ search }}">
+    <select name="status">
+        <option value="">All Status</option>
+        {% for s in ["Pending", "Accepted", "Rejected"] %}
+        <option value="{{ s }}" {{ 'selected' if selected_status==s }}>{{ s }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('admin_applications') }}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="panel">
+    <table class="data-table">
+        <thead>
+            <tr><th>Student</th><th>Company</th><th>Job</th><th>Applied Date</th><th>CGPA</th><th>Resume</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            {% for a in applications %}
+            <tr>
+                <td>{{ a.student_name }}</td>
+                <td>{{ a.company_name }}</td>
+                <td>{{ a.job_title }}</td>
+                <td>{{ a.applied_date }}</td>
+                <td>{{ a.student_cgpa }}</td>
+                <td>
+                    {% if a.student_resume %}
+                    <a href="{{ url_for('uploaded_file', filename=a.student_resume) }}" target="_blank">View</a>
+                    {% else %}-{% endif %}
+                </td>
+                <td><span class="badge badge-{{ a.status|lower }}">{{ a.status }}</span></td>
+                <td class="action-cell">
+                    {% if a.status == 'Pending' %}
+                    <form method="POST" class="inline-form" data-confirm="Accept this application?">
+                        <input type="hidden" name="action" value="accept">
+                        <input type="hidden" name="application_id" value="{{ a.id }}">
+                        <button type="submit" class="btn btn-sm btn-success">Accept</button>
+                    </form>
+                    <form method="POST" class="inline-form" data-confirm="Reject this application?">
+                        <input type="hidden" name="action" value="reject">
+                        <input type="hidden" name="application_id" value="{{ a.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                    {% else %}
+                    <span class="muted">No action</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="8" class="empty-state">No applications found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h2 class="section-title">Accepted Students</h2>
+<div class="panel">
+    <table class="data-table">
+        <thead>
+            <tr><th>Student Name</th><th>Email</th><th>Company</th><th>Job</th><th>CGPA</th><th>Resume</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for s in accepted_students %}
+            <tr>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>{{ s.company_name }}</td>
+                <td>{{ s.job_title }}</td>
+                <td>{{ s.cgpa }}</td>
+                <td>{% if s.resume %}<a href="{{ url_for('uploaded_file', filename=s.resume) }}" target="_blank">View</a>{% else %}-{% endif %}</td>
+                <td><span class="badge badge-accepted">{{ s.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" class="empty-state">No accepted students yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

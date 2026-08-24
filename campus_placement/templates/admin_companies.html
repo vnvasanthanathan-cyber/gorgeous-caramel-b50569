@@ -1,0 +1,89 @@
+{% extends "base_admin.html" %}
+{% set active = 'companies' %}
+{% block title %}Manage Companies{% endblock %}
+{% block page %}
+<h1 class="page-title">Manage Companies</h1>
+
+<div class="panel">
+    <div class="panel-header">
+        <form method="GET" class="search-bar inline-search">
+            <input type="text" name="q" placeholder="Search company..." value="{{ search }}">
+            <button type="submit" class="btn btn-outline">Search</button>
+        </form>
+        <button class="btn btn-primary" data-modal-target="addCompanyModal">+ Add Company</button>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr><th>Name</th><th>Location</th><th>Industry</th><th>Website</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for c in companies %}
+            <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.location }}</td>
+                <td>{{ c.industry }}</td>
+                <td>{% if c.website %}<a href="{{ c.website }}" target="_blank">Visit</a>{% else %}-{% endif %}</td>
+                <td class="action-cell">
+                    <button class="btn btn-sm btn-outline" data-modal-target="viewCompany{{ c.id }}">View</button>
+                    <button class="btn btn-sm btn-outline" data-modal-target="editCompany{{ c.id }}">Edit</button>
+                    <form method="POST" class="inline-form" data-confirm="Delete this company and all its jobs?">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="company_id" value="{{ c.id }}">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty-state">No companies found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% for c in companies %}
+<div class="modal" id="viewCompany{{ c.id }}">
+    <div class="modal-content">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.description }}</p>
+        <p><strong>Location:</strong> {{ c.location }}</p>
+        <p><strong>Industry:</strong> {{ c.industry }}</p>
+        <p><strong>Website:</strong> {{ c.website }}</p>
+    </div>
+</div>
+
+<div class="modal" id="editCompany{{ c.id }}">
+    <div class="modal-content">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h3>Edit Company</h3>
+        <form method="POST" class="app-form">
+            <input type="hidden" name="action" value="edit">
+            <input type="hidden" name="company_id" value="{{ c.id }}">
+            <div class="form-group"><label>Name</label><input type="text" name="name" value="{{ c.name }}" required></div>
+            <div class="form-group"><label>Description</label><textarea name="description" rows="2">{{ c.description }}</textarea></div>
+            <div class="form-group"><label>Location</label><input type="text" name="location" value="{{ c.location }}"></div>
+            <div class="form-group"><label>Industry</label><input type="text" name="industry" value="{{ c.industry }}"></div>
+            <div class="form-group"><label>Website</label><input type="url" name="website" value="{{ c.website }}"></div>
+            <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+
+<div class="modal" id="addCompanyModal">
+    <div class="modal-content">
+        <button class="modal-close" data-modal-close>&times;</button>
+        <h3>Add Company</h3>
+        <form method="POST" class="app-form">
+            <input type="hidden" name="action" value="add">
+            <div class="form-group"><label>Name</label><input type="text" name="name" required></div>
+            <div class="form-group"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+            <div class="form-group"><label>Location</label><input type="text" name="location"></div>
+            <div class="form-group"><label>Industry</label><input type="text" name="industry"></div>
+            <div class="form-group"><label>Website</label><input type="url" name="website"></div>
+            <button type="submit" class="btn btn-primary btn-block">Add Company</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

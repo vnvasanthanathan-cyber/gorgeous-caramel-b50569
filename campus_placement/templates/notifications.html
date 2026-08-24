@@ -1,0 +1,22 @@
+{% extends "base_student.html" %}
+{% set active = 'notifications' %}
+{% block title %}Notifications{% endblock %}
+{% block page %}
+<h1 class="page-title">Notifications</h1>
+
+<div class="notification-list">
+    {% for n in notifications %}
+    <div class="notification-card notification-{{ n.notification_type }} {{ 'unread' if not n.is_read }}">
+        <p class="notification-message">{{ n.message }}</p>
+        <div class="notification-meta">
+            <span>{{ n.created_at }}</span>
+            <span class="badge {{ 'badge-unread' if not n.is_read else 'badge-read' }}">
+                {{ 'Unread' if not n.is_read else 'Read' }}
+            </span>
+        </div>
+    </div>
+    {% else %}
+    <p class="empty-state">You have no notifications yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

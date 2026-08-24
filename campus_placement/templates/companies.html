@@ -1,0 +1,36 @@
+{% extends "base_student.html" %}
+{% set active = 'companies' %}
+{% block title %}Companies{% endblock %}
+{% block page %}
+<h1 class="page-title">Recruiting Companies</h1>
+
+<form method="GET" class="search-bar">
+    <input type="text" name="q" placeholder="Search company by name..." value="{{ search }}">
+    <select name="industry">
+        <option value="">All Industries</option>
+        {% for i in industries %}
+        <option value="{{ i.industry }}" {{ 'selected' if selected_industry==i.industry }}>{{ i.industry }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a href="{{ url_for('companies') }}" class="btn btn-outline">Reset</a>
+</form>
+
+<div class="company-grid">
+    {% for c in companies %}
+    <div class="company-card">
+        <h3>{{ c.name }}</h3>
+        <p class="company-desc">{{ c.description }}</p>
+        <ul class="company-meta">
+            <li><strong>Location:</strong> {{ c.location }}</li>
+            <li><strong>Industry:</strong> {{ c.industry }}</li>
+            <li><strong>Available Jobs:</strong> {{ c.job_count }}</li>
+            <li><strong>Package:</strong> {{ c.packages or 'N/A' }}</li>
+        </ul>
+        <a href="{{ url_for('jobs', company_id=c.id) }}" class="btn btn-primary btn-block">View Jobs</a>
+    </div>
+    {% else %}
+    <p class="empty-state">No companies found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

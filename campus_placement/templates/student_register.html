@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Student Registration{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card auth-card-wide">
+        <h2>Student Registration</h2>
+        <p class="auth-subtitle">Create your profile to start applying for placements.</p>
+        <form method="POST" enctype="multipart/form-data" class="app-form grid-form" novalidate>
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" value="{{ form.get('name','') }}" required>
+            </div>
+            <div class="form-group">
+                <label for="username">Username *</label>
+                <input type="text" id="username" name="username" value="{{ form.get('username','') }}" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" value="{{ form.get('email','') }}" required>
+            </div>
+            <div class="form-group password-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" required minlength="6">
+                <button type="button" class="toggle-password" data-target="password">Show</button>
+            </div>
+            <div class="form-group password-group">
+                <label for="confirm_password">Confirm Password *</label>
+                <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+                <button type="button" class="toggle-password" data-target="confirm_password">Show</button>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" value="{{ form.get('phone','') }}" pattern="[6-9][0-9]{9}" title="10-digit phone number" required>
+            </div>
+            <div class="form-group">
+                <label for="dob">Date of Birth *</label>
+                <input type="date" id="dob" name="dob" value="{{ form.get('dob','') }}" required>
+            </div>
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select</option>
+                    <option value="Male" {{ 'selected' if form.get('gender')=='Male' }}>Male</option>
+                    <option value="Female" {{ 'selected' if form.get('gender')=='Female' }}>Female</option>
+                    <option value="Other" {{ 'selected' if form.get('gender')=='Other' }}>Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="department">Department *</label>
+                <input type="text" id="department" name="department" value="{{ form.get('department','') }}" placeholder="Computer Science" required>
+            </div>
+            <div class="form-group">
+                <label for="course">Course *</label>
+                <input type="text" id="course" name="course" value="{{ form.get('course','') }}" placeholder="B.Tech / BCA / BSc" required>
+            </div>
+            <div class="form-group">
+                <label for="year">Year *</label>
+                <select id="year" name="year" required>
+                    <option value="">Select</option>
+                    {% for y in ["1st Year", "2nd Year", "3rd Year", "4th Year"] %}
+                    <option value="{{ y }}" {{ 'selected' if form.get('year')==y }}>{{ y }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="cgpa">CGPA *</label>
+                <input type="number" id="cgpa" name="cgpa" value="{{ form.get('cgpa','') }}" step="0.01" min="0" max="10" required>
+            </div>
+            <div class="form-group full-width">
+                <label for="skills">Skills (comma separated)</label>
+                <input type="text" id="skills" name="skills" value="{{ form.get('skills','') }}" placeholder="Python, SQL, JavaScript">
+            </div>
+            <div class="form-group">
+                <label for="linkedin">LinkedIn Profile</label>
+                <input type="url" id="linkedin" name="linkedin" value="{{ form.get('linkedin','') }}">
+            </div>
+            <div class="form-group">
+                <label for="github">GitHub Profile</label>
+                <input type="url" id="github" name="github" value="{{ form.get('github','') }}">
+            </div>
+            <div class="form-group full-width">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="2">{{ form.get('address','') }}</textarea>
+            </div>
+            <div class="form-group full-width">
+                <label for="resume">Resume (PDF only)</label>
+                <input type="file" id="resume" name="resume" accept="application/pdf">
+            </div>
+            <div class="form-actions full-width">
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+            </div>
+        </form>
+        <p class="auth-footer">
+            Already registered? <a href="{{ url_for('student_login') }}">Login</a>
+        </p>
+        <a href="{{ url_for('index') }}" class="back-link">&larr; Back to Home</a>
+    </div>
+</div>
+{% endblock %}
